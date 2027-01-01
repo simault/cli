@@ -2,15 +2,15 @@
 
 The `simault` command-line tool as a container image. It manages agents, secrets and policies, checks the audit trail, and includes `simault proxy` and `simault mcp-gateway`.
 
-**Image:** `ghcr.io/simault/cli:1.0.2` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
+**Image:** `ghcr.io/simault/cli:1.1.0` for linux/amd64 and linux/arm64. It runs as a non-root user and has no shell.
 
 ## Use it
 
 ```bash
-docker run --rm ghcr.io/simault/cli:1.0.2 --help
+docker run --rm ghcr.io/simault/cli:1.1.0 --help
 ```
 
-To install it without containers, download `simault-cli-1.0.2-<os>-<arch>.tar.gz` from the [Simault Core release](https://github.com/simault/releases/releases/tag/v1.0.2).
+To install it without containers, download `simault-cli-1.1.0-<os>-<arch>.tar.gz` from the [Simault Core release](https://github.com/simault/releases/releases/tag/v1.1.0).
 
 It needs a Simault server. Start one with the [quickstart](https://github.com/simault/releases#readme).
 
@@ -19,7 +19,7 @@ It needs a Simault server. Start one with the [quickstart](https://github.com/si
 You need [cosign](https://github.com/sigstore/cosign) 3 or later.
 
 ```bash
-cosign verify ghcr.io/simault/cli:1.0.2 \
+cosign verify ghcr.io/simault/cli:1.1.0 \
   --certificate-identity-regexp='^https://github.com/simault/releases/.github/workflows/publish-image.yml@' \
   --certificate-oidc-issuer='https://token.actions.githubusercontent.com'
 ```
@@ -29,7 +29,7 @@ cosign verify ghcr.io/simault/cli:1.0.2 \
 Each [release](https://github.com/simault/cli/releases) has the same image as a file:
 
 ```bash
-skopeo copy --all oci-archive:simault-cli-1.0.2-image.oci.tar docker://registry.example.com/simault/cli:1.0.2
+skopeo copy --all oci-archive:simault-cli-1.1.0-image.oci.tar docker://registry.example.com/simault/cli:1.1.0
 ```
 
 ## About this repository
